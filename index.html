@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="it" data-tema="chiaro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Soglia — verificatore di contrasti WCAG</title>
+<meta name="description" content="Il rapporto di contrasto fra due colori, il verdetto WCAG che dipende da corpo e peso del testo, e il colore più vicino che passa. Una tavolozza intera, tutte le coppie in una volta. Nel browser, senza inviare niente.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Soglia — verificatore di contrasti WCAG">
+<meta property="og:description" content="Un rapporto non è un verdetto: la soglia dipende da corpo e peso. E quando non passa, il colore più vicino che passa.">
+<meta property="og:locale" content="it_IT">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23ffffff'/%3E%3Crect x='4' y='6.5' width='24' height='7' fill='%23000000'/%3E%3Crect x='4' y='18.5' width='24' height='7' fill='%23a9aeb6'/%3E%3Crect x='19' y='2.5' width='2' height='27' fill='%232e3ea8'/%3E%3C/svg%3E">
+
+<script>
+  /* Prima del foglio di stile, per non far lampeggiare il tema
+     chiaro addosso a chi ha scelto lo scuro. */
+  (function () {
+    var d = document.documentElement;
+    try {
+      var t = localStorage.getItem('soglia-tema');
+      if (t !== 'chiaro' && t !== 'scuro') {
+        t = matchMedia('(prefers-color-scheme: dark)').matches ? 'scuro' : 'chiaro';
+      }
+      d.setAttribute('data-tema', t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+
+<header class="largo testata">
+  <div class="testata__riga">
+    <a class="firma" href="https://17labs.it" rel="noopener">Un progetto di 17Labs</a>
+    <button class="interruttore" id="tema" type="button" aria-label="Cambia tema chiaro o scuro">
+      <svg class="icona-sole" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+      <svg class="icona-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z"/></svg>
+    </button>
+  </div>
+
+  <h1 class="titolo">Soglia<b>.</b></h1>
+  <p class="targhetta" style="margin-top:12px">Contrasti · WCAG 2.1</p>
+  <p class="sommario">
+    Il rapporto fra due colori è un numero solo, e da solo non decide niente: la stessa
+    coppia passa a 24 px e non passa a 16. Qui il numero c'è, ma accanto c'è il verdetto
+    per il testo che stai davvero scrivendo — e quando non passa, <strong>il colore più
+    vicino che passa</strong>, con la tinta lasciata dov'era.
+  </p>
+</header>
+
+<main class="largo">
+  <div class="banco">
+
+    <div class="comandi">
+      <section class="blocco">
+        <span class="targhetta">La coppia</span>
+
+        <div class="campo">
+          <label for="testo">Colore del testo</label>
+          <div class="campo__riga">
+            <span class="campione">
+              <span class="campione__tinta" id="campione-testo"></span>
+              <input type="color" id="scelta-testo" value="#494f57" aria-label="Scegli il colore del testo">
+            </span>
+            <input type="text" id="testo" value="#494f57" spellcheck="false" autocapitalize="off"
+                   autocomplete="off" aria-describedby="errore-testo">
+          </div>
+          <p class="errore" id="errore-testo" role="status"></p>
+        </div>
+
+        <div class="campo">
+          <label for="fondo">Colore del fondo</label>
+          <div class="campo__riga">
+            <span class="campione">
+              <span class="campione__tinta" id="campione-fondo"></span>
+              <input type="color" id="scelta-fondo" value="#ffffff" aria-label="Scegli il colore del fondo">
+            </span>
+            <input type="text" id="fondo" value="#ffffff" spellcheck="false" autocapitalize="off"
+                   autocomplete="off" aria-describedby="errore-fondo">
+          </div>
+          <p class="errore" id="errore-fondo" role="status"></p>
+        </div>
+
+        <button class="scambia" type="button" id="scambia">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13M7 4 4 7M7 4l3 3M17 20V7M17 20l-3-3M17 20l3-3"/></svg>
+          Scambia testo e fondo
+        </button>
+
+        <p class="targhetta" id="nota-composizione" style="margin-top:14px"></p>
+      </section>
+
+      <section class="blocco">
+        <span class="targhetta">Il testo che stai verificando</span>
+        <div class="regolatori">
+          <div>
+            <label class="nascosto" for="corpo">Corpo in pixel</label>
+            <select id="corpo">
+              <option value="12">12 px</option>
+              <option value="14">14 px</option>
+              <option value="16" selected>16 px</option>
+              <option value="18">18 px</option>
+              <option value="18.66">18,66 px</option>
+              <option value="20">20 px</option>
+              <option value="24">24 px</option>
+              <option value="32">32 px</option>
+              <option value="48">48 px</option>
+            </select>
+          </div>
+          <div>
+            <label class="nascosto" for="peso">Peso</label>
+            <select id="peso">
+              <option value="400" selected>Normale</option>
+              <option value="700">Grassetto</option>
+            </select>
+          </div>
+        </div>
+        <p class="targhetta" id="nota-grande" style="margin-top:10px"></p>
+      </section>
+
+      <section class="blocco">
+        <span class="targhetta">Il collegamento</span>
+        <button class="scambia" type="button" id="collega">Copia il link di questa coppia</button>
+      </section>
+    </div>
+
+    <div class="pannello">
+      <div class="provino">
+        <div class="provino__carta" id="carta">
+          <p class="provino__nota" id="provino-nota">Provino</p>
+          <p class="provino__riga" id="provino-riga" style="margin-top:14px">
+            Il contrasto si guarda, non solo si calcola: questa riga è scritta col corpo e
+            col peso che hai scelto, sui colori che hai messo.
+          </p>
+          <p class="provino__riga" id="provino-piccolo" style="font-size:12px">
+            E questa è la stessa coppia a 12 px, che è dove le scelte discutibili si vedono.
+          </p>
+        </div>
+
+        <div class="esito">
+          <div>
+            <div class="esito__numero" id="numero">—<span>:1</span></div>
+          </div>
+          <p class="esito__dove" id="dove"></p>
+        </div>
+
+        <div class="scala">
+          <p class="targhetta" style="margin-bottom:12px">Dove cade, fra le tre soglie</p>
+          <div class="scala__barra" id="barra">
+            <div class="scala__pieno" id="pieno"></div>
+          </div>
+          <div class="scala__etichette" id="etichette"></div>
+        </div>
+      </div>
+
+      <h2 class="nascosto">Verdetti</h2>
+      <div class="verdetti" id="verdetti" style="margin-top:22px"></div>
+
+      <div class="correzione" id="correzione" hidden>
+        <div class="correzione__testa">
+          <span class="targhetta">Il colore più vicino che passa</span>
+          <span class="targhetta" id="correzione-come"></span>
+        </div>
+        <div class="proposte" id="proposte"></div>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <p class="avviso"><strong>Serve JavaScript.</strong> I contrasti si calcolano dentro il
+      browser: senza JavaScript non c'è niente che possa farlo, perché non c'è nessun server
+      dietro — ed è di proposito, i colori di un progetto non ancora uscito non devono
+      viaggiare.</p>
+  </noscript>
+
+  <section class="tavolozza">
+    <p class="targhetta" style="display:block;margin-bottom:14px;padding-bottom:6px;border-bottom:1px solid var(--filo)">
+      Una tavolozza intera, tutte le coppie in una volta
+    </p>
+    <p class="chiosa" style="margin-bottom:18px">
+      È il lavoro vero. Una coppia la controlla chiunque; un tema ha <em>n×n</em> coppie, e
+      finché si guardano una alla volta ne resta sempre fuori qualcuna. Incolla il blocco
+      <span class="q">:root</span> di un foglio di stile, o un elenco di colori uno per riga.
+    </p>
+
+    <label class="nascosto" for="incolla">Colori o CSS da analizzare</label>
+    <textarea id="incolla" spellcheck="false" autocapitalize="off" autocomplete="off"
+      placeholder=":root {&#10;  --fondo: #ffffff;&#10;  --testo: #565c66;&#10;  --accento: hsl(230 58% 42%);&#10;}"></textarea>
+
+    <div class="tavolozza__azioni">
+      <button class="scambia" type="button" id="esempio">Carica un esempio</button>
+      <button class="scambia" type="button" id="svuota">Svuota</button>
+      <label for="soglia-matrice" class="targhetta">Soglia</label>
+      <select id="soglia-matrice" style="padding:8px 10px;border-radius:2px;border:1px solid var(--filo-2);background:var(--piano);color:var(--testo-1);font-family:var(--quote);font-size:13px">
+        <option value="3">3 — testo grande e bordi</option>
+        <option value="4.5" selected>4,5 — testo normale, AA</option>
+        <option value="7">7 — testo normale, AAA</option>
+      </select>
+      <span class="targhetta tavolozza__conto" id="conto"></span>
+    </div>
+
+    <div class="griglia" id="griglia"></div>
+    <p class="legenda" id="legenda"></p>
+
+    <p class="chiosa" style="margin-top:22px">
+      <strong>Quello che la matrice non sa:</strong> quali coppie esistano davvero nel tuo
+      sito. Due fondi non si useranno mai uno sull&rsquo;altro, e il loro 1,09:1 non &egrave;
+      un difetto &mdash; &egrave; una coppia che non capita. La tabella d&agrave; i numeri di
+      tutte le combinazioni; a decidere quali contino sei tu, e nessuno strumento pu&ograve;
+      farlo al posto tuo senza sapere come &egrave; costruita la pagina.
+    </p>
+  </section>
+
+  <section class="pieghe">
+    <p class="targhetta">Come è fatto</p>
+    <div class="cifre">
+      <div><b>181</b><span>controlli superati, di cui 8 su numeri pubblicati da altri</span></div>
+      <div><b>2</b><span>implementazioni indipendenti che devono concordare: JavaScript e Python</span></div>
+      <div><b>7,26:1</b><span>la più debole delle 50 coppie del tema: questa pagina punta ad AAA, non ad AA</span></div>
+      <div><b>0</b><span>byte inviati: i colori non lasciano il browser</span></div>
+    </div>
+
+    <p class="chiosa">
+      <strong>Un rapporto non è un verdetto.</strong> 3,2:1 è un errore su un testo da 16 px ed
+      è a posto su un titolo da 24. La maggior parte degli strumenti mostra il numero e due
+      spunte fisse; qui la soglia si muove con il corpo e col peso, perché è così che è
+      scritta la norma: 24 px, oppure 18,66 px se è grassetto.
+    </p>
+    <p class="chiosa">
+      <strong>Il trasparente si compone prima di misurare.</strong>
+      <span class="q">rgba(0,0,0,.5)</span> non è nero: sul bianco è <span class="q">#808080</span>,
+      e vale 3,95:1, non 21:1. Uno strumento che accetta un colore con alfa e lo misura come
+      se fosse opaco dà un numero che non esiste su nessuno schermo.
+    </p>
+    <p class="chiosa">
+      <strong>Quando non passa, dice quale colore mettere.</strong> La correzione si muove
+      solo in luminosità, dentro OKLCh: la tinta resta dov'era, e un rosso corretto resta
+      rosso invece di diventare rosa. Si prova tutta la scala a passi di un millesimo e si
+      tiene il colore più vicino che raggiunge la soglia — e che sia il più vicino non è un
+      modo di dire, è una prova che gira a ogni pubblicazione.
+    </p>
+    <p class="chiosa">
+      <strong>A volte la risposta è «cambia il fondo».</strong> Su un grigio medio non esiste
+      nessun colore di testo che arrivi a 7:1: né il nero né il bianco ci riescono. Dirlo vale
+      più che proporre un colore che non risolve.
+    </p>
+    <p class="chiosa">
+      <strong>Il verdetto non è mai affidato al colore da solo.</strong> C'è sempre il segno e
+      la parola. Lo chiede il criterio 1.4.1, e sarebbe il colmo violarlo proprio qui.
+    </p>
+    <p class="chiosa">
+      <strong>Cosa non fa:</strong> misura WCAG 2.x, che è quello che chiedono le norme oggi —
+      non APCA, il modello più recente che WCAG 3 sta valutando e che su fondi scuri dà
+      giudizi diversi. Non legge <span class="q">lab()</span>, <span class="q">lch()</span> né
+      <span class="q">color(display-p3 …)</span>: li rifiuta invece di indovinare. E non apre
+      una pagina per conto suo — riceve i colori, non li va a prendere.
+    </p>
+  </section>
+</main>
+
+<footer class="piede">
+  <div class="largo">
+    Dimostrazione tecnica. I calcoli seguono WCAG 2.1; il giudizio finale su un sito resta
+    di chi lo firma.
+    <br>
+    Codice e realizzazione: <a href="https://17labs.it" rel="noopener">17Labs — Carmine La Luna</a>.
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+
+<script>
+/* Se la pagina viene aperta con un doppio click invece che da un
+   server, i moduli non partono e resta tutto muto. Meglio dirlo. */
+(function () {
+  function controlla() {
+    if (window.__sogliaPronta) return;
+    if (location.protocol === 'http:' || location.protocol === 'https:') return;
+    var a = document.createElement('div');
+    a.setAttribute('style', 'position:fixed;inset:0;z-index:999;overflow:auto;background:#ffffff;'
+      + 'color:#000000;padding:10vh 6vw;font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,sans-serif');
+    a.innerHTML = '<div style="max-width:60ch;margin:0 auto">'
+      + '<p style="font:500 11px/1 ui-monospace,monospace;letter-spacing:.14em;'
+      + 'text-transform:uppercase;color:#2e3ea8;margin:0 0 16px">Soglia</p>'
+      + '<h1 style="font-size:28px;line-height:1.2;margin:0 0 16px">Serve un server, non un doppio click</h1>'
+      + '<p style="color:#33383f;margin:0 0 18px">Aprendo il file direttamente il protocollo è '
+      + '<code>' + location.protocol + '</code>, e il browser blocca i moduli JavaScript. È una '
+      + 'regola di sicurezza, non un guasto.</p>'
+      + '<p style="color:#33383f;margin:0"><strong>Doppio click su '
+      + '<code style="color:#2e3ea8">anteprima.cmd</code></strong>, nella stessa cartella.</p>'
+      + '</div>';
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'complete') setTimeout(controlla, 800);
+  else window.addEventListener('load', function () { setTimeout(controlla, 800); });
+})();
+</script>
+</body>
+</html>
