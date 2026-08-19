@@ -1,0 +1,39 @@
+# ============================================================
+#  Verifica a ogni push. Nessuna dipendenza da installare.
+#
+#  Due passi, e il secondo e' il motivo per cui questa verifica
+#  vale qualcosa: le attese non vengono ricalcolate dal motore
+#  che devono provare, ma da una seconda implementazione scritta
+#  in Python leggendo la specifica. Se le due non concordano,
+#  una delle due sbaglia.
+#
+#  Il terzo controllo, dentro `verifica.mjs`, e' che il tema di
+#  questa pagina regga il proprio strumento: legge `stile.css`
+#  dal disco e verifica ogni coppia contro AAA. Un verificatore
+#  di contrasti che non passa il proprio esame non vale niente.
+# ============================================================
+name: verifica
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Ancore, attese, proprieta, correzione e tema
+        run: node verifica.mjs
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Le stesse attese, ricalcolate in Python
+        run: python attese.py

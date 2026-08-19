@@ -1,0 +1,106 @@
+{
+  "nota": "Attese scritte a mano. I numeri di `ancore` sono pubblicati da altri e non li ho calcolati io; quelli di `rapporti`, `composizioni`, `oklch` e `correzioni` sono confermati da una seconda implementazione in Python (`attese.py`) scritta dalla specifica, non dal motore. Le `letture` e i `verdetti` si leggono a occhio: 0xab fa 171, e 18 px in grassetto non sono testo grande.",
+
+  "ancore": [
+    { "caso": "nero su bianco, il massimo possibile", "testo": "#000000", "fondo": "#ffffff", "rapporto": 21.0, "fonte": "WCAG 2.1, definizione del rapporto di contrasto" },
+    { "caso": "grigio #777 su bianco", "testo": "#777777", "fondo": "#ffffff", "rapporto": 4.48, "fonte": "valore pubblicato, verificabile su qualsiasi strumento" },
+    { "caso": "grigio medio su bianco", "testo": "#808080", "fondo": "#ffffff", "rapporto": 3.95, "fonte": "valore pubblicato" },
+    { "caso": "il grigio piu chiaro che passa AA su bianco", "testo": "#767676", "fondo": "#ffffff", "rapporto": 4.54, "fonte": "il grigio limite piu citato del web" },
+    { "caso": "un colore contro se stesso", "testo": "#3a5a40", "fondo": "#3a5a40", "rapporto": 1.0, "fonte": "definizione: il minimo e 1" }
+  ],
+
+  "rapporti": [
+    { "caso": "blu puro su bianco", "testo": "#0000ff", "fondo": "#ffffff", "rapporto": 8.5925 },
+    { "caso": "rosso puro su bianco, sotto AA per un pelo", "testo": "#ff0000", "fondo": "#ffffff", "rapporto": 3.9985 },
+    { "caso": "giallo su nero", "testo": "#ffff00", "fondo": "#000000", "rapporto": 19.556 },
+    { "caso": "arancio vivo su cemento (il tema di Distinta)", "testo": "#e2600d", "fondo": "#eceae6", "rapporto": 2.9561 },
+    { "caso": "arancio bruciato su cemento (il tema di Distinta)", "testo": "#b04405", "fondo": "#eceae6", "rapporto": 4.7559 },
+    { "caso": "indaco su bianco (il tema di qui)", "testo": "#2e3ea8", "fondo": "#ffffff", "rapporto": 8.8583 },
+    { "caso": "e lo stesso al contrario: il rapporto e simmetrico", "testo": "#ffffff", "fondo": "#2e3ea8", "rapporto": 8.8583 }
+  ],
+
+  "letture": [
+    { "caso": "esadecimale a tre cifre", "testo": "#abc", "r": 170, "g": 187, "b": 204, "a": 1 },
+    { "caso": "esadecimale maiuscolo", "testo": "#AABBCC", "r": 170, "g": 187, "b": 204, "a": 1 },
+    { "caso": "esadecimale a quattro cifre, con alfa", "testo": "#0f08", "r": 0, "g": 255, "b": 0, "a": 0.5333 },
+    { "caso": "esadecimale a otto cifre", "testo": "#12345678", "r": 18, "g": 52, "b": 86, "a": 0.4706 },
+    { "caso": "rgb con le virgole", "testo": "rgb(255, 0, 0)", "r": 255, "g": 0, "b": 0, "a": 1 },
+    { "caso": "rgb in percentuale", "testo": "rgb(100% 0% 0%)", "r": 255, "g": 0, "b": 0, "a": 1 },
+    { "caso": "rgba vecchio stile", "testo": "rgba(0, 0, 0, .5)", "r": 0, "g": 0, "b": 0, "a": 0.5 },
+    { "caso": "rgb nuovo stile, alfa dopo la barra", "testo": "rgb(0 0 0 / 50%)", "r": 0, "g": 0, "b": 0, "a": 0.5 },
+    { "caso": "hsl senza virgole", "testo": "hsl(0 100% 50%)", "r": 255, "g": 0, "b": 0, "a": 1 },
+    { "caso": "hsl con le virgole", "testo": "hsl(120, 100%, 25%)", "r": 0, "g": 127.5, "b": 0, "a": 1 },
+    { "caso": "hsl con la tinta in giri", "testo": "hsl(0.5turn 100% 50%)", "r": 0, "g": 255, "b": 255, "a": 1 },
+    { "caso": "un nome CSS", "testo": "white", "r": 255, "g": 255, "b": 255, "a": 1 },
+    { "caso": "un nome CSS maiuscolo", "testo": "REBECCAPURPLE", "r": 102, "g": 51, "b": 153, "a": 1 },
+    { "caso": "transparent", "testo": "transparent", "r": 0, "g": 0, "b": 0, "a": 0 },
+    { "caso": "oklch torna al rosso da cui viene", "testo": "oklch(0.6280 0.2577 29.23)", "r": 255, "g": 0, "b": 0, "a": 1, "tolleranza": 1 },
+    { "caso": "oklch in percentuale", "testo": "oklch(100% 0 0)", "r": 255, "g": 255, "b": 255, "a": 1, "tolleranza": 1 },
+    { "caso": "oklab", "testo": "oklab(0.5 0 0)", "r": 99, "g": 99, "b": 99, "a": 1, "tolleranza": 1 },
+    { "caso": "spazi di troppo", "testo": "   #abc   ", "r": 170, "g": 187, "b": 204, "a": 1 }
+  ],
+
+  "lettureRifiutate": [
+    { "caso": "esadecimale a meta", "testo": "#ab" },
+    { "caso": "esadecimale con una lettera che non e una cifra", "testo": "#gg0000" },
+    { "caso": "vuoto", "testo": "" },
+    { "caso": "una parola qualsiasi", "testo": "banana" },
+    { "caso": "rgb con due canali", "testo": "rgb(1, 2)" },
+    { "caso": "lab(): dichiarato non letto, e va rifiutato, non indovinato", "testo": "lab(50% 40 59)" },
+    { "caso": "color(): stessa cosa", "testo": "color(display-p3 1 0 0)" }
+  ],
+
+  "composizioni": [
+    { "caso": "nero a meta alfa sul bianco fa il grigio medio", "sopra": [0, 0, 0, 0.5], "sotto": "#ffffff", "risultato": "#808080" },
+    { "caso": "bianco al 60 per cento sul nero", "sopra": [255, 255, 255, 0.6], "sotto": "#000000", "risultato": "#999999" },
+    { "caso": "un quarto di nero sul bianco", "sopra": [0, 0, 0, 0.25], "sotto": "#ffffff", "risultato": "#bfbfbf" },
+    { "caso": "del tutto trasparente non cambia niente", "sopra": [0, 0, 0, 0], "sotto": "#123456", "risultato": "#123456" },
+    { "caso": "il velo di accento di Distinta sul suo cemento", "sopra": [176, 68, 5, 0.09], "sotto": "#eceae6", "risultato": "#e7dbd2" }
+  ],
+
+  "oklch": [
+    { "caso": "rosso puro", "colore": "#ff0000", "L": 0.628, "C": 0.2577, "h": 29.23, "fonte": "valore pubblicato per oklch(sRGB rosso)" },
+    { "caso": "verde puro", "colore": "#00ff00", "L": 0.8664, "C": 0.2948, "h": 142.5, "fonte": "valore pubblicato" },
+    { "caso": "blu puro", "colore": "#0000ff", "L": 0.452, "C": 0.3132, "h": 264.05, "fonte": "valore pubblicato" },
+    { "caso": "bianco: luminosita 1, nessuna croma", "colore": "#ffffff", "L": 1.0, "C": 0.0, "h": null },
+    { "caso": "nero: luminosita 0", "colore": "#000000", "L": 0.0, "C": 0.0, "h": null },
+    { "caso": "un grigio non ha tinta", "colore": "#808080", "L": 0.5999, "C": 0.0, "h": null },
+    { "caso": "l arancio bruciato di Distinta", "colore": "#b04405", "L": 0.5271, "C": 0.154, "h": 42.93 }
+  ],
+
+  "verdetti": [
+    { "caso": "4,5 su testo normale passa AA e non AAA", "rapporto": 4.5, "corpo": 16, "peso": 400, "grande": false, "aa": true, "aaa": false, "nonTesto": true },
+    { "caso": "4,49 non passa: la soglia e un confine, non una zona", "rapporto": 4.49, "corpo": 16, "peso": 400, "grande": false, "aa": false, "aaa": false, "nonTesto": true },
+    { "caso": "6,99 non e AAA", "rapporto": 6.99, "corpo": 16, "peso": 400, "grande": false, "aa": true, "aaa": false, "nonTesto": true },
+    { "caso": "7 e AAA", "rapporto": 7.0, "corpo": 16, "peso": 400, "grande": false, "aa": true, "aaa": true, "nonTesto": true },
+    { "caso": "24 px sono testo grande: bastano 3", "rapporto": 3.0, "corpo": 24, "peso": 400, "grande": true, "aa": true, "aaa": false, "nonTesto": true },
+    { "caso": "e 4,5 su testo grande e gia AAA", "rapporto": 4.5, "corpo": 24, "peso": 400, "grande": true, "aa": true, "aaa": true, "nonTesto": true },
+    { "caso": "18,66 px in grassetto sono testo grande", "rapporto": 3.0, "corpo": 18.66, "peso": 700, "grande": true, "aa": true, "aaa": false, "nonTesto": true },
+    { "caso": "gli stessi 18,66 px senza grassetto non lo sono", "rapporto": 3.0, "corpo": 18.66, "peso": 400, "grande": false, "aa": false, "aaa": false, "nonTesto": true },
+    { "caso": "18 px in grassetto non bastano: la soglia e 18,66", "rapporto": 3.0, "corpo": 18, "peso": 700, "grande": false, "aa": false, "aaa": false, "nonTesto": true },
+    { "caso": "2,99 non basta nemmeno per un bordo", "rapporto": 2.99, "corpo": 16, "peso": 400, "grande": false, "aa": false, "aaa": false, "nonTesto": false },
+    { "caso": "un bordo o un icona passano a 3", "rapporto": 3.0, "corpo": 16, "peso": 400, "grande": false, "aa": false, "aaa": false, "nonTesto": true }
+  ],
+
+  "correzioni": [
+    { "caso": "l arancio vivo di Distinta portato ad AA", "testo": "#e2600d", "fondo": "#eceae6", "soglia": 4.5, "risultato": "#b34900" },
+    { "caso": "un grigio chiaro su bianco cade sul grigio limite", "testo": "#aaaaaa", "fondo": "#ffffff", "soglia": 4.5, "risultato": "#767676" },
+    { "caso": "un colore che passa gia resta dov e", "testo": "#0000ff", "fondo": "#ffffff", "soglia": 7.0, "risultato": "#0000ff" },
+    { "caso": "verde da portare alla soglia dei non testuali", "testo": "#00cc44", "fondo": "#ffffff", "soglia": 3.0, "risultato": "#00ac38" },
+    { "caso": "su un fondo grigio medio, AAA non e raggiungibile da nessun colore", "testo": "#888888", "fondo": "#888888", "soglia": 7.0, "risultato": null }
+  ],
+
+  "tema": {
+    "nota": "Il tema di questa pagina passato al proprio strumento. Punta a AAA e non a AA: un verificatore di contrasti che si accontenta della soglia bassa sarebbe una barzelletta. La verifica legge stile.css, quindi un colore cambiato di nascosto fa fallire la prova.",
+    "file": "stile.css",
+    "temi": ["chiaro", "scuro"],
+    "fondi": ["--fondo", "--fondo-2", "--piano"],
+    "sogliaTesto": 7,
+    "sogliaNonTesto": 3,
+    "testo": ["--testo-1", "--testo-2", "--testo-3", "--accento", "--si", "--no", "--forse"],
+    "nonTesto": ["--filo-2"],
+    "coppie": [
+      { "sopra": "--su-accento", "sotto": "--accento", "soglia": 7 }
+    ]
+  }
+}

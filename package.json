@@ -1,0 +1,15 @@
+{
+  "name": "soglia",
+  "version": "1.0.0",
+  "description": "Verificatore di contrasti WCAG: il rapporto, il verdetto che dipende da corpo e peso del testo, e il colore piu vicino che passa. Tutto nel browser.",
+  "homepage": "https://soglia.17labs.it/",
+  "repository": { "type": "git", "url": "https://github.com/carminelaluna/soglia.git" },
+  "author": "Carmine La Luna (17Labs)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node verifica.mjs",
+    "dettagli": "node verifica.mjs --dettagli"
+  },
+  "engines": { "node": ">=18" }
+}
